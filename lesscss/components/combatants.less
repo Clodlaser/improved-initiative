@@ -1,7 +1,14 @@
 .initiative-list {
   flex-shrink: 1;
   overflow: hidden auto;
-  min-height: 6rem;
+  min-height: 5rem;
+
+  > h2 {
+    font-size: 0.86rem;
+    line-height: 1.2;
+    margin-bottom: 3px;
+    opacity: 0.88;
+  }
 }
 
 .combatants {
@@ -119,14 +126,13 @@
   }
 }
 
-// hidden from encounter view by default
+// subtle permanent HP bar for quick visual scan
 .combatant {
   .combatant__hp-bar {
     transition: opacity 0.3s;
-    opacity: 0;
+    opacity: 0.72;
   }
 }
-// becomes visible for active/selected combatants, or on hover
 .combatant.active,
 .combatant.selected,
 .combatant__hp:hover {
@@ -136,8 +142,8 @@
 }
 
 .combatant {
-  padding: @medium-spacer;
-  height: 2.2rem;
+  padding: 5px 6px;
+  height: 2.05rem;
 
   .colors(var(--text-face), var(--card-background-white), transparent);
 
@@ -149,15 +155,27 @@
     animation: slide-from-left 0.5s;
   }
 
-  &.active .combatant__name {
-    font-weight: bold;
+  &.active {
+    background-color: rgba(161, 90, 47, 0.14);
+    box-shadow: inset 5px 0 0 #a15a2f;
+
+    .combatant__name {
+      font-weight: 700;
+    }
   }
 
   &.selected {
     background-color: var(--hover-white);
     box-shadow:
       inset 4px 0 0 var(--selection-border),
-      inset 0 0 0 1px rgba(0, 0, 0, 0.03);
+      inset 0 0 0 1px rgba(161, 90, 47, 0.22);
+  }
+
+  &.active.selected {
+    background-color: rgba(161, 90, 47, 0.2);
+    box-shadow:
+      inset 5px 0 0 #a15a2f,
+      inset 0 0 0 1px rgba(161, 90, 47, 0.35);
   }
 
   &.drop-before {

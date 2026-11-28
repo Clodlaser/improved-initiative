@@ -8,19 +8,20 @@
 .encounter-view {
   overflow: hidden;
   align-items: stretch;
+  position: relative;
 
   .center-column {
     flex: 1;
-    margin: @large-spacer;
+    margin: 6px;
     overflow-y: auto;
     overflow-x: hidden;
   }
 
   .left-column,
   .right-column {
-    .card-bg(@larger-spacer, @larger-spacer);
-    margin: @large-spacer;
-    padding: @large-spacer;
+    .card-bg(@medium-spacer, @medium-spacer);
+    margin: 6px 4px;
+    padding: 8px 10px;
 
     &:before,
     &:after {
@@ -28,20 +29,34 @@
       display: block;
       background: var(--red) center;
       background-size: 100% 100%;
-      height: 6px;
+      height: 4px;
       position: absolute;
     }
 
     &:before {
       top: 0px;
-      left: -3px;
-      right: -3px;
+      left: -2px;
+      right: -2px;
     }
 
     &:after {
-      bottom: -6px;
-      left: -3px;
-      right: -3px;
+      bottom: -4px;
+      left: -2px;
+      right: -2px;
+    }
+  }
+
+  @media (max-width: 1560px) {
+    .left-column,
+    .right-column {
+      max-width: 345px !important;
+    }
+  }
+
+  @media (max-width: 1380px) {
+    .left-column,
+    .right-column {
+      max-width: 310px !important;
     }
   }
 

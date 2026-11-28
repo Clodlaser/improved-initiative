@@ -1,9 +1,23 @@
 @toolbar-width: 42px;
 
+.c-toolbar-slot {
+  width: @toolbar-width;
+  min-width: @toolbar-width;
+  max-width: @toolbar-width;
+  height: 100%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 15;
+}
+
+.c-toolbar {
+  height: 100%;
+}
+
 .commands-combatant {
   border-color: var(--dark-border);
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid;
 }
 
@@ -23,18 +37,32 @@
 }
 
 .c-toolbar.s-wide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 248px;
+  max-width: 82vw;
+  z-index: 16;
+  box-shadow: 10px 0 28px rgba(14, 27, 42, 0.42);
+  border-right: 2px solid #a15a2f;
+
   .scrollframe {
     overflow-y: auto;
+    width: 100%;
   }
 
-  .fas, .far {
+  .fas,
+  .far {
     margin-left: @extra-small-spacer;
-    margin-right: @large-spacer;
+    margin-right: @medium-spacer;
     min-width: 20px;
   }
 
   .c-button {
     display: flex;
+    flex-direction: row;
+    align-items: center;
     justify-content: flex-start;
   }
 }

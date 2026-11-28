@@ -50,228 +50,166 @@
     }
 
     :root {
-      --dock-btn-width: 150px;
-      --dock-btn-height: 58px;
-      --dock-btn-radius: 14px;
-      --dock-btn-font: 17px;
-      --dock-gap: 10px;
-      --dock-pad: 12px;
-      --dock-border: 14px;
+      --dock-bg: #13263a;
+      --dock-group-bg: rgba(255, 255, 255, 0.05);
+      --dock-border-color: rgba(161, 90, 47, 0.45);
+      --dock-accent: #a15a2f;
+      --dock-text: #f4ede6;
     }
 
-    /* GM Dock container */
+    #gmDockParking {
+      display: none !important;
+    }
+
+    .gm-dock-host {
+      flex-shrink: 0;
+      margin-bottom: 6px;
+      width: 100%;
+    }
+
+    /* GM Dock — Mode intégré (Option 1 : barre horizontale compacte au centre) */
     #gmDock {
-      position: fixed;
-      right: 12px;
-      bottom: 12px;
-      z-index: 9999;
       display: flex;
-      flex-direction: column;
-      gap: var(--dock-gap);
-      background: rgba(14, 27, 42, .9);
-      border: 1px solid rgba(161, 90, 47, .35);
-      border-radius: var(--dock-border);
-      padding: var(--dock-pad);
-      backdrop-filter: blur(4px);
-      box-shadow: 0 12px 28px rgba(14, 27, 42, .28);
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      background: var(--dock-bg);
+      border: 1px solid var(--dock-border-color);
+      border-bottom: 2px solid var(--dock-accent);
+      border-radius: 8px;
+      padding: 5px 8px;
+      box-shadow: 0 3px 10px rgba(14, 27, 42, 0.16);
       touch-action: manipulation;
       user-select: none;
       cursor: default;
+      z-index: 5;
     }
 
-    #gmDock.left {
-      right: auto;
-      left: 12px;
+    #gmDock .dock-float-header {
+      display: none;
     }
 
-    #gmDock.dragging {
-      cursor: grabbing;
-    }
-
-    #gmDock.compact {
-      --dock-btn-width: 132px;
-      --dock-btn-height: 46px;
-      --dock-btn-radius: 12px;
-      --dock-btn-font: 15px;
-      --dock-gap: 8px;
-      --dock-pad: 10px;
-      --dock-border: 12px;
-    }
-
-    #gmDock .drag-handle {
-      height: 12px;
-      margin-bottom: 4px;
+    #gmDock .dock-groups {
       display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      cursor: grab;
-      touch-action: none;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
     }
 
-    #gmDock .drag-handle::after {
-      content: "";
-      width: 46px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .25);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+    #gmDock .dock-group {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      background: var(--dock-group-bg);
+      border: 1px solid rgba(161, 90, 47, 0.22);
+      border-radius: 6px;
+      padding: 3px 6px;
     }
 
-    #gmDock.dragging .drag-handle {
-      cursor: grabbing;
-    }
-
-    #gmDock .section {
-      background: rgba(22, 36, 52, .92);
-      border-radius: 12px;
-      border: 1px solid rgba(161, 90, 47, .2);
-      overflow: hidden;
-    }
-
-    #gmDock .section+.section {
-      margin-top: var(--dock-gap);
-    }
-
-    #gmDock .section-toggle {
-      width: 100%;
-      border: 0;
-      background: rgba(161, 90, 47, .16);
-      color: #f4ede6;
+    #gmDock .dock-group-label {
+      color: #d9b99b;
+      font-size: 10.5px;
       font-weight: 700;
-      font-size: 14px;
-      padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.04em;
+      margin-right: 2px;
+      white-space: nowrap;
     }
 
-    #gmDock .section-toggle .chevron {
-      width: 0;
-      height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-top: 7px solid rgba(244, 237, 230, .82);
-      transition: transform .15s ease;
+    #gmDock .dock-round-badge {
+      display: none;
+      background: rgba(161, 90, 47, 0.3);
+      color: #f4ede6;
+      border: 1px solid rgba(161, 90, 47, 0.55);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
-    #gmDock .section.collapsed .section-toggle .chevron {
-      transform: rotate(-90deg);
-    }
-
-    #gmDock .section-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: max-height .18s ease, opacity .15s ease;
-    }
-
-    #gmDock .section.collapsed .section-body {
-      max-height: 0;
-      opacity: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      pointer-events: none;
-    }
-
-    #gmDock .row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #gmDock .row.dual {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    #gmDock.compact .row.dual {
-      gap: 8px;
+    #gmDock[data-round]:not([data-round=""]) .dock-round-badge {
+      display: inline-block;
     }
 
     #gmDock .btn {
-      min-width: var(--dock-btn-width);
-      width: 100%;
-      height: var(--dock-btn-height);
-      border-radius: var(--dock-btn-radius);
-      border: 1px solid rgba(161, 90, 47, .55);
-      background: linear-gradient(180deg, #a15a2f, #8f4e29);
-      color: #f4ede6;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      min-width: 0;
+      width: auto;
+      padding: 0 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(161, 90, 47, 0.5);
+      background: linear-gradient(180deg, #a15a2f, #8b4c27);
+      color: var(--dock-text);
       font-weight: 700;
-      font-size: var(--dock-btn-font);
+      font-size: 12px;
+      line-height: 1;
+      white-space: nowrap;
       cursor: pointer;
-      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
-      padding: 10px 12px;
+      transition: transform .1s ease, filter .12s ease, box-shadow .12s ease;
     }
 
     #gmDock .btn:disabled {
-      opacity: .55;
+      opacity: .42;
       cursor: not-allowed;
-      filter: saturate(.6);
+      filter: saturate(.5);
     }
 
-    #gmDock .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 0 0 2px rgba(161, 90, 47, .35);
-      filter: brightness(1.02);
+    #gmDock .btn:not(:disabled):hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 0 1px rgba(244, 237, 230, 0.28);
     }
 
-    #gmDock .btn:focus {
-      outline: 2px solid #a15a2f;
-      outline-offset: 2px;
+    #gmDock .btn:focus-visible {
+      outline: 2px solid #d9b99b;
+      outline-offset: 1px;
     }
 
     #gmDock .btn.secondary {
-      background: rgba(25, 52, 79, .9);
-      color: #f4ede6;
-      border-color: rgba(161, 90, 47, .35);
+      background: rgba(29, 58, 87, 0.95);
+      border-color: rgba(161, 90, 47, 0.35);
     }
 
     #gmDock .btn.danger {
-      background: linear-gradient(180deg, #b23535, #9a2e2e);
-      border-color: rgba(178, 53, 53, .6);
+      background: linear-gradient(180deg, #b83737, #962b2b);
+      border-color: rgba(214, 69, 69, 0.65);
     }
 
     #gmDock .btn.success {
-      background: linear-gradient(180deg, #2f9e69, #287d58);
-      border-color: rgba(161, 90, 47, .45);
+      background: linear-gradient(180deg, #2f9e69, #247a51);
+      border-color: rgba(56, 177, 121, 0.55);
     }
 
-    #gmDock .btn.primary {
-      background: linear-gradient(180deg, #a15a2f, #8f4e29);
-      min-width: var(--dock-btn-width);
-      color: #f4ede6;
+    #gmDock .btn.icon-btn {
+      padding: 0 7px;
+      min-width: 28px;
     }
 
-    #gmDock .btn.small {
-      min-width: var(--dock-btn-width);
-      height: 48px;
-      font-size: 15px;
-      padding: 8px 12px;
+    #gmDock .dock-inline-tools {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      margin-left: auto;
+      gap: 4px;
     }
 
-    #gmDock .btn.micro {
-      min-width: var(--dock-btn-width);
-      height: 42px;
-      font-size: 14px;
-      padding: 6px 10px;
-    }
-
-    #gmDock.compact .btn {
-      height: calc(var(--dock-btn-height) - 8px);
-      font-size: calc(var(--dock-btn-font) - 1px);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-
-    #gmDock.compact .btn.micro {
-      height: 36px;
-      font-size: 13px;
+    #gmDock .btn.ghost {
+      background: transparent;
+      border-color: rgba(244, 237, 230, 0.2);
+      color: #d9b99b;
+      height: 26px;
+      padding: 0 7px;
+      font-size: 12px;
     }
 
     #gmDock .btn[data-badge]:after {
@@ -279,13 +217,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-left: 8px;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 9px;
-      background: rgba(0, 0, 0, .25);
-      padding: 0 6px;
-      font-size: 12px;
+      margin-left: 5px;
+      min-width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .32);
+      padding: 0 4px;
+      font-size: 10.5px;
       font-weight: 700;
     }
 
@@ -293,25 +231,103 @@
       display: none;
     }
 
+    /* Mode détaché optionnel (mini-palette flottante si l'utilisateur clique sur Détacher) */
+    #gmDock.is-floating {
+      position: fixed;
+      top: 56px;
+      right: 12px;
+      width: 214px;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 7px;
+      gap: 6px;
+      z-index: 25;
+      background: rgba(19, 38, 58, 0.96);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 26px rgba(14, 27, 42, 0.35);
+    }
+
+    #gmDock.is-floating.left {
+      right: auto;
+      left: 50px;
+    }
+
+    #gmDock.is-floating .dock-float-header {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(161, 90, 47, 0.3);
+    }
+
+    #gmDock.is-floating .drag-handle {
+      flex: 1;
+      height: 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      color: #d9b99b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #gmDock.is-floating.dragging .drag-handle {
+      cursor: grabbing;
+    }
+
+    #gmDock.is-floating .dock-groups {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+    }
+
+    #gmDock.is-floating .dock-group {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 4px 5px;
+    }
+
+    #gmDock.is-floating .dock-group-label {
+      flex-basis: 100%;
+      margin-bottom: 2px;
+    }
+
+    #gmDock.is-floating .dock-group .btn {
+      flex: 1 1 44%;
+      height: 30px;
+    }
+
+    #gmDock.is-floating .dock-inline-tools {
+      display: none;
+    }
+
+    #gmDock.is-floating.is-pill {
+      width: auto;
+      padding: 5px 8px;
+    }
+
+    #gmDock.is-floating.is-pill .dock-groups {
+      display: none;
+    }
+
     @keyframes gmPulse {
-      0% {
-        transform: scale(1)
-      }
-
-      50% {
-        transform: scale(.96)
-      }
-
-      100% {
-        transform: scale(1)
-      }
+      0% { transform: scale(1) }
+      50% { transform: scale(.96) }
+      100% { transform: scale(1) }
     }
 
     #gmDock .btn.pulse {
-      animation: gmPulse .18s ease;
+      animation: gmPulse .16s ease;
     }
 
-    /* numpad */
+    /* numpad compacté pour 15 pouces */
     #numPad {
       position: fixed;
       inset: 0;
@@ -323,49 +339,58 @@
     }
 
     #numPad .pad {
-      width: min(92vw, 420px);
-      background: #111;
+      width: min(92vw, 330px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: #131d29;
       color: #fff;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      padding: 14px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, .5)
+      border-radius: 12px;
+      border: 1px solid rgba(161, 90, 47, .45);
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, .5)
     }
 
     #numPad .title {
-      font: 700 16px/1.2 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
-      opacity: .95;
-      margin-bottom: 8px
+      font: 700 14px/1.2 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+      color: #e2c7a6;
+      margin-bottom: 6px
     }
 
     #numPad .display {
-      height: 52px;
+      height: 42px;
       display: flex;
+      flex-direction: row;
       align-items: center;
       justify-content: flex-end;
       border: 1px solid rgba(255, 255, 255, .2);
-      border-radius: 10px;
-      padding: 0 12px;
-      font-size: 26px;
-      background: #000;
-      margin-bottom: 10px;
+      border-radius: 8px;
+      padding: 0 10px;
+      font-size: 22px;
+      font-weight: 700;
+      background: #091018;
+      margin-bottom: 8px;
       letter-spacing: 1px
     }
 
     #numPad .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px
+      gap: 6px
     }
 
     #numPad .key {
-      height: 56px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, .2);
-      background: #222;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: #1d2d3e;
       color: #fff;
-      font: 700 20px/1 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+      font: 700 17px/1 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
       cursor: pointer
+    }
+
+    #numPad .key:hover {
+      filter: brightness(1.12);
     }
 
     #numPad .key.wide {
@@ -373,29 +398,29 @@
     }
 
     #numPad .key.danger {
-      background: #c11
+      background: #b23535
     }
 
     #numPad .key.success {
-      background: #0a5
+      background: #287d58
     }
 
     #numPad .targets {
-      margin: 8px 0 4px 0;
-      background: #0a0a0a;
-      border: 1px solid rgba(255, 255, 255, .15);
-      border-radius: 10px;
-      padding: 8px;
-      max-height: none;
-      overflow: visible;
+      margin: 0 0 8px 0;
+      background: #0b131d;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+      padding: 6px 8px;
+      max-height: 150px;
+      overflow-y: auto;
     }
 
     #numPad .target-row {
       display: grid;
       grid-template-columns: 1fr 96px;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
-      padding: 6px 0;
+      padding: 4px 0;
       border-bottom: 1px solid rgba(255, 255, 255, .08);
     }
 
@@ -405,7 +430,7 @@
 
     #numPad .target-name {
       color: #f4f4f4;
-      font: 600 14px/1.2 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+      font: 600 13px/1.2 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -413,13 +438,13 @@
 
     #numPad .target-mod {
       width: 100%;
-      height: 36px;
-      border-radius: 9px;
+      height: 30px;
+      border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, .2);
-      background: #111;
+      background: #131d29;
       color: #fff;
-      font: 600 13px ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
-      padding: 6px 8px;
+      font: 600 12px ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+      padding: 4px 6px;
     }
 
     #numPad .targets.empty {
@@ -430,17 +455,17 @@
     #gmToast {
       position: fixed;
       right: 14px;
-      bottom: 86px;
+      bottom: 42px;
       z-index: 10001;
-      min-width: 140px;
-      max-width: 60vw;
-      padding: 10px 14px;
-      border-radius: 12px;
+      min-width: 120px;
+      max-width: 50vw;
+      padding: 8px 12px;
+      border-radius: 8px;
       color: #fff;
-      font: 700 14px/1.2 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
-      background: rgba(30, 30, 30, .95);
-      border: 1px solid rgba(255, 255, 255, .15);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      font: 700 13px/1.2 ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+      background: rgba(19, 38, 58, .95);
+      border: 1px solid rgba(255, 255, 255, .18);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
       opacity: 0;
       transform: translateY(8px);
       pointer-events: none;
@@ -459,22 +484,6 @@
     #gmToast.heal {
       background: linear-gradient(180deg, #15803d, #0f6d33);
     }
-
-    /* small responsive tweak */
-    @media(max-width:520px) {
-      #gmDock .btn {
-        min-width: 84px;
-        height: 48px;
-        font-size: 16px;
-      }
-
-      #gmDock {
-        right: 8px;
-        bottom: 8px;
-        padding: 8px;
-        border-radius: 12px;
-      }
-    }
   </style>
   <script defer src="/hudStream.js?v=8"></script>
 </head>
@@ -487,67 +496,46 @@
 
   <div id="app__container"></div>
 
-  <!-- GM Dock -->
-  <div id="gmDock" role="toolbar" aria-label="GM Touch Dock">
-    <div class="drag-handle" id="dockHandle" aria-hidden="true"></div>
-    <div class="section" data-section="active">
-      <button class="section-toggle" data-section-toggle="active">
-        <span>Active target</span><span class="chevron"></span>
-      </button>
-      <div class="section-body">
-        <div class="row">
-          <button class="btn danger" id="btnDmg" aria-label="Damage active target">DMG</button>
-          <button class="btn success" id="btnHeal" aria-label="Heal active target">HEAL</button>
+  <!-- GM Dock (garé hors-flux avant montage dans #gmDockHost au centre, ou détachable) -->
+  <div id="gmDockParking" aria-hidden="true">
+    <div id="gmDock" role="toolbar" aria-label="Barre d'actions MJ">
+      <div class="dock-float-header">
+        <div class="drag-handle" id="dockHandle" title="Déplacer la palette">⠿ Actions MJ <span class="dock-round-badge"></span></div>
+        <button class="btn ghost icon-btn" id="btnFlip" aria-label="Changer de côté" title="Gauche / Droite">⇄</button>
+        <button class="btn ghost icon-btn" id="btnPill" aria-label="Réduire ou agrandir" title="Réduire / Agrandir">—</button>
+        <button class="btn ghost icon-btn" id="btnDockBack" aria-label="Ré-ancrer dans la colonne centrale" title="Ré-ancrer au centre">⧉</button>
+      </div>
+
+      <div class="dock-groups">
+        <div class="dock-group" data-section="turn">
+          <span class="dock-round-badge"></span>
+          <button class="btn secondary icon-btn" id="btnPrev" aria-label="Tour précédent" title="Tour précédent">◀</button>
+          <button class="btn primary" id="btnNext" aria-label="Tour suivant" title="Tour suivant">Suiv. ▶</button>
         </div>
-        <div class="row dual">
-          <button class="btn primary small" id="btnPrev" aria-label="Go to previous turn">
-            << Back</button>
-              <button class="btn primary small" id="btnNext" aria-label="Go to next turn">Next >></button>
+
+        <div class="dock-group" data-section="active">
+          <span class="dock-group-label">Cible</span>
+          <button class="btn danger" id="btnDmg" aria-label="Dégâts sur la cible active" title="Dégâts sur la cible sélectionnée / active">−DMG</button>
+          <button class="btn success" id="btnHeal" aria-label="Soin sur la cible active" title="Soin sur la cible sélectionnée / active">+HEAL</button>
+        </div>
+
+        <div class="dock-group" data-section="selection">
+          <span class="dock-group-label">Sél.</span>
+          <button class="btn secondary" id="btnSelectAll" aria-label="Tout sélectionner" title="Sélectionner tous les combattants">Tout</button>
+          <button class="btn secondary icon-btn" id="btnClearSel" aria-label="Vider la sélection" title="Désélectionner tout">✕</button>
+          <button class="btn danger" id="btnGroupDmg" aria-label="Dégâts sur la sélection" title="Dégâts groupés sur la sélection">−DMG</button>
+          <button class="btn success" id="btnGroupHeal" aria-label="Soin sur la sélection" title="Soin groupé sur la sélection">+HEAL</button>
+        </div>
+
+        <div class="dock-group" data-section="players">
+          <span class="dock-group-label">PJ</span>
+          <button class="btn danger" id="btnPlayersDmg" aria-label="Dégâts sur tous les PJ" title="Dégâts sur tous les personnages joueurs">−DMG</button>
+          <button class="btn success" id="btnPlayersHeal" aria-label="Soin sur tous les PJ" title="Soin sur tous les personnages joueurs">+HEAL</button>
         </div>
       </div>
-    </div>
 
-    <div class="section" data-section="selection">
-      <button class="section-toggle" data-section-toggle="selection">
-        <span>Sélection</span><span class="chevron"></span>
-      </button>
-      <div class="section-body">
-        <div class="row dual">
-          <button class="btn secondary small" id="btnSelectAll" aria-label="Select all combatants">Select all</button>
-          <button class="btn secondary small" id="btnClearSel" aria-label="Clear selection">Clear</button>
-        </div>
-        <div class="row dual">
-          <button class="btn danger small" id="btnGroupDmg" aria-label="Damage selected combatants">Group DMG</button>
-          <button class="btn success small" id="btnGroupHeal" aria-label="Heal selected combatants">Group HEAL</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="section" data-section="players">
-      <button class="section-toggle" data-section-toggle="players">
-        <span>Joueurs</span><span class="chevron"></span>
-      </button>
-      <div class="section-body">
-        <div class="row dual">
-          <button class="btn danger small" id="btnPlayersDmg" aria-label="Damage all player characters">Players
-            DMG</button>
-          <button class="btn success small" id="btnPlayersHeal" aria-label="Heal all player characters">Players
-            HEAL</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="section" data-section="layout">
-      <button class="section-toggle" data-section-toggle="layout">
-        <span>Dock</span><span class="chevron"></span>
-      </button>
-      <div class="section-body">
-        <div class="row dual">
-          <button class="btn secondary micro" id="btnFlip" aria-label="Move dock left or right"
-            title="Move dock left / right">Flip side</button>
-          <button class="btn secondary micro" id="btnCompact" aria-label="Toggle compact mode"
-            title="Toggle compact mode">Mode compact</button>
-        </div>
+      <div class="dock-inline-tools">
+        <button class="btn ghost icon-btn" id="btnDetach" aria-label="Détacher en palette flottante" title="Détacher en mini-palette flottante">⧉</button>
       </div>
     </div>
   </div>
@@ -639,7 +627,7 @@
           enc?.lastVisibleActiveCombatantId ||
           koUnwrap(enc?.EncounterFlow?.ActiveCombatantId) || null;
       }
-      async function getActiveVM(vm) {
+      function getActiveVM(vm) {
         const enc = getEncounter(vm); if (!enc) return null;
         const cc = vm.CombatantCommander; if (!cc) return null;
 
@@ -1042,86 +1030,97 @@
         }
       });
 
-      // dock + buttons wiring + pulse + flip
+      // dock + buttons wiring + placement (Option 1 inline par défaut + détachable à la demande)
       const dock = document.getElementById("gmDock");
+      const parking = document.getElementById("gmDockParking");
       const dockHandle = document.getElementById("dockHandle");
-      const sectionToggles = [...document.querySelectorAll("[data-section-toggle]")];
-      const DOCK_SECTION_KEY = "__iiDockSections";
-      const DOCK_POS_KEY = "__iiDockPos";
-      const DOCK_SIDE_KEY = "__iiDockLeft";
-      const DOCK_COMPACT_KEY = "__iiDockCompact";
-      function setSectionState(id, collapsed) {
-        const state = JSON.parse(localStorage.getItem(DOCK_SECTION_KEY) || "{}");
-        state[id] = collapsed ? 1 : 0;
-        localStorage.setItem(DOCK_SECTION_KEY, JSON.stringify(state));
+      const DOCK_MODE_KEY = "__iiDockModeV2"; // "inline" (default) | "floating"
+      const DOCK_SIDE_KEY = "__iiDockSideV2"; // "right" | "left"
+      const DOCK_Y_KEY = "__iiDockYV2";
+      const DOCK_PILL_KEY = "__iiDockPillV2";
+
+      function getDockMode() {
+        return localStorage.getItem(DOCK_MODE_KEY) === "floating" ? "floating" : "inline";
       }
-      function applySectionState() {
-        const state = JSON.parse(localStorage.getItem(DOCK_SECTION_KEY) || "{}");
-        sectionToggles.forEach(btn => {
-          const id = btn.dataset.sectionToggle;
-          const sec = btn.closest(".section");
-          const collapsed = state[id] === 1;
-          sec?.classList.toggle("collapsed", collapsed);
-        });
+
+      function clearInlinePositionStyles() {
+        dock.style.left = "";
+        dock.style.right = "";
+        dock.style.top = "";
+        dock.style.bottom = "";
       }
-      function readDockPos() {
-        try {
-          const raw = localStorage.getItem(DOCK_POS_KEY);
-          if (!raw) return null;
-          const obj = JSON.parse(raw);
-          if (obj && typeof obj.x === "number" && typeof obj.y === "number") return obj;
-        } catch (e) { }
-        return null;
-      }
-      function clampDockPos(x, y) {
-        const rect = dock.getBoundingClientRect();
-        const margin = 8;
-        const maxX = Math.max(margin, window.innerWidth - rect.width - margin);
-        const maxY = Math.max(margin, window.innerHeight - rect.height - margin);
-        return { x: Math.min(Math.max(margin, x), maxX), y: Math.min(Math.max(margin, y), maxY) };
-      }
-      function setDockPos(pos) {
-        const clamped = clampDockPos(pos.x, pos.y);
-        dock.style.left = `${clamped.x}px`;
-        dock.style.top = `${clamped.y}px`;
-        dock.style.right = "auto";
-        dock.style.bottom = "auto";
-        localStorage.setItem(DOCK_POS_KEY, JSON.stringify(clamped));
-        return clamped;
-      }
-      function snapDock(side) {
+
+      function placeFloatingDock(side, customY) {
         const margin = 12;
+        const leftMargin = 50; // ne jamais recouvrir .c-toolbar (42px)
         const rect = dock.getBoundingClientRect();
-        const savedY = readDockPos()?.y;
-        const y = Number.isFinite(savedY) ? savedY : window.innerHeight - rect.height - margin;
-        const placed = setDockPos({
-          x: side === "left" ? margin : Math.max(margin, window.innerWidth - rect.width - margin),
-          y
-        });
+        const rawY = Number.isFinite(customY)
+          ? customY
+          : parseFloat(localStorage.getItem(DOCK_Y_KEY) || "56");
+        const maxY = Math.max(margin, window.innerHeight - (rect.height || 180) - margin);
+        const clampedY = Math.min(Math.max(margin, Number.isFinite(rawY) ? rawY : 56), maxY);
+
         dock.classList.toggle("left", side === "left");
-        localStorage.setItem(DOCK_SIDE_KEY, side === "left" ? "1" : "0");
-        return placed;
+        dock.style.top = `${clampedY}px`;
+        dock.style.bottom = "auto";
+        if (side === "left") {
+          dock.style.left = `${leftMargin}px`;
+          dock.style.right = "auto";
+        } else {
+          dock.style.right = `${margin}px`;
+          dock.style.left = "auto";
+        }
+        localStorage.setItem(DOCK_SIDE_KEY, side);
+        localStorage.setItem(DOCK_Y_KEY, String(Math.round(clampedY)));
       }
-      function initDockPosition() {
-        const saved = readDockPos();
-        const side = localStorage.getItem(DOCK_SIDE_KEY) === "1" ? "left" : "right";
-        requestAnimationFrame(() => {
-          if (saved) {
-            setDockPos(saved);
-            dock.classList.toggle("left", saved.x < window.innerWidth / 2);
-          } else {
-            snapDock(side);
+
+      function syncDockPlacement() {
+        if (!dock) return;
+        const mode = getDockMode();
+        if (mode === "floating") {
+          dock.classList.add("is-floating");
+          dock.classList.toggle("is-pill", localStorage.getItem(DOCK_PILL_KEY) === "1");
+          if (dock.parentElement !== document.body) {
+            document.body.appendChild(dock);
           }
-        });
+          const side = localStorage.getItem(DOCK_SIDE_KEY) === "left" ? "left" : "right";
+          requestAnimationFrame(() => placeFloatingDock(side));
+        } else {
+          dock.classList.remove("is-floating", "is-pill", "left", "dragging");
+          clearInlinePositionStyles();
+          const host = document.getElementById("gmDockHost");
+          if (host) {
+            if (dock.parentElement !== host) {
+              host.appendChild(dock);
+            }
+          } else if (parking && dock.parentElement !== parking) {
+            parking.appendChild(dock);
+          }
+        }
       }
+
+      function setDockMode(mode) {
+        localStorage.setItem(DOCK_MODE_KEY, mode === "floating" ? "floating" : "inline");
+        syncDockPlacement();
+      }
+
       function enableDockDrag() {
         if (!dockHandle || !dock) return;
         let pointerId = null;
         let start = { x: 0, y: 0 };
         const move = (e) => {
-          if (pointerId !== e.pointerId) return;
-          const pos = setDockPos({ x: e.clientX - start.x, y: e.clientY - start.y });
-          dock.classList.toggle("left", pos.x < window.innerWidth / 2);
+          if (pointerId !== e.pointerId || !dock.classList.contains("is-floating")) return;
+          const rect = dock.getBoundingClientRect();
+          const rawX = e.clientX - start.x;
+          const rawY = e.clientY - start.y;
+          const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+          const maxY = Math.max(8, window.innerHeight - rect.height - 8);
+          const x = Math.min(Math.max(8, rawX), maxX);
+          const y = Math.min(Math.max(8, rawY), maxY);
+          dock.style.left = `${x}px`;
+          dock.style.top = `${y}px`;
+          dock.style.right = "auto";
+          dock.style.bottom = "auto";
         };
         const end = (e) => {
           if (pointerId === null || (e && e.pointerId !== pointerId)) return;
@@ -1131,8 +1130,14 @@
           window.removeEventListener("pointermove", move);
           window.removeEventListener("pointerup", end);
           window.removeEventListener("pointercancel", end);
+          // Snap proprement au bord gauche ou droit pour éviter de bloquer le centre
+          const rect = dock.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const side = centerX < window.innerWidth / 2 ? "left" : "right";
+          placeFloatingDock(side, rect.top);
         };
         dockHandle.addEventListener("pointerdown", (e) => {
+          if (!dock.classList.contains("is-floating")) return;
           pointerId = e.pointerId;
           const rect = dock.getBoundingClientRect();
           start = { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -1143,24 +1148,24 @@
           window.addEventListener("pointercancel", end);
         });
       }
-      function setCompactMode(on) {
-        dock.classList.toggle("compact", !!on);
-        localStorage.setItem(DOCK_COMPACT_KEY, on ? "1" : "0");
-      }
 
       const btnDmg = document.getElementById("btnDmg");
       const btnHeal = document.getElementById("btnHeal");
       const btnPrev = document.getElementById("btnPrev");
       const btnNext = document.getElementById("btnNext");
       const btnFlip = document.getElementById("btnFlip");
-      const btnCompact = document.getElementById("btnCompact");
+      const btnPill = document.getElementById("btnPill");
+      const btnDetach = document.getElementById("btnDetach");
+      const btnDockBack = document.getElementById("btnDockBack");
       const btnSelectAll = document.getElementById("btnSelectAll");
       const btnClearSel = document.getElementById("btnClearSel");
       const btnPlayersDmg = document.getElementById("btnPlayersDmg");
       const btnPlayersHeal = document.getElementById("btnPlayersHeal");
       const btnGroupDmg = document.getElementById("btnGroupDmg");
       const btnGroupHeal = document.getElementById("btnGroupHeal");
-      function pulse(btn) { btn.classList.add("pulse"); setTimeout(() => btn.classList.remove("pulse"), 200); }
+      const roundBadges = [...dock.querySelectorAll(".dock-round-badge")];
+
+      function pulse(btn) { if (!btn) return; btn.classList.add("pulse"); setTimeout(() => btn.classList.remove("pulse"), 180); }
       function setBadge(btn, count) { if (!btn) return; btn.dataset.badge = count > 0 ? String(count) : ""; }
       function updateContextualState() {
         const vm = getVM();
@@ -1170,10 +1175,12 @@
         const selectedCount = selected.length;
         const players = getPlayerVMs(vm);
         const playerCount = players.length;
-        const hasActive = !!getActiveVM(vm);
+        const activeId = getActiveId(enc);
+        const hasActive = !!activeId;
 
         btnGroupDmg.disabled = selectedCount === 0;
         btnGroupHeal.disabled = selectedCount === 0;
+        btnClearSel.disabled = selectedCount === 0;
         btnPlayersDmg.disabled = playerCount === 0;
         btnPlayersHeal.disabled = playerCount === 0;
         btnPrev.disabled = !hasActive;
@@ -1183,10 +1190,10 @@
         setBadge(btnPlayersDmg, playerCount);
         setBadge(btnPlayersHeal, playerCount);
 
-        if (enc) {
-          const round = koUnwrap(enc.EncounterFlow?.Round) || null;
-          dock.dataset.round = round ? `R${round}` : "";
-        }
+        const round = enc ? (koUnwrap(enc.EncounterFlow?.Round) || null) : null;
+        const roundLabel = round && hasActive ? `R${round}` : "";
+        dock.dataset.round = roundLabel;
+        roundBadges.forEach(b => { b.textContent = roundLabel; });
       }
 
       btnDmg.addEventListener("click", (e) => { pulse(e.currentTarget); openPad("dmg", "active"); });
@@ -1199,37 +1206,60 @@
       btnPlayersHeal.addEventListener("click", (e) => { pulse(e.currentTarget); openPad("heal", "players"); });
       btnGroupDmg.addEventListener("click", (e) => { pulse(e.currentTarget); openPad("dmg", "group"); });
       btnGroupHeal.addEventListener("click", (e) => { pulse(e.currentTarget); openPad("heal", "group"); });
-      btnFlip.addEventListener("click", (e) => {
-        const toSide = dock.classList.contains("left") ? "right" : "left";
-        snapDock(toSide);
-      });
-      btnCompact.addEventListener("click", (e) => {
-        const on = !dock.classList.contains("compact");
-        setCompactMode(on);
+      btnDetach?.addEventListener("click", (e) => {
         pulse(e.currentTarget);
+        setDockMode("floating");
       });
-      sectionToggles.forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.sectionToggle;
-          const sec = btn.closest(".section");
-          const collapsed = !sec.classList.contains("collapsed");
-          sec.classList.toggle("collapsed", collapsed);
-          setSectionState(id, collapsed);
-        });
+      btnDockBack?.addEventListener("click", (e) => {
+        pulse(e.currentTarget);
+        setDockMode("inline");
+      });
+      btnFlip?.addEventListener("click", () => {
+        const toSide = dock.classList.contains("left") ? "right" : "left";
+        placeFloatingDock(toSide);
+      });
+      btnPill?.addEventListener("click", () => {
+        const nextPill = !dock.classList.contains("is-pill");
+        dock.classList.toggle("is-pill", nextPill);
+        localStorage.setItem(DOCK_PILL_KEY, nextPill ? "1" : "0");
       });
 
-      initDockPosition();
       enableDockDrag();
-      applySectionState();
-      setCompactMode(localStorage.getItem(DOCK_COMPACT_KEY) === "1");
-      window.addEventListener("resize", () => { const saved = readDockPos(); if (saved) setDockPos(saved); });
-      setInterval(updateContextualState, 800);
+      syncDockPlacement();
+
+      const appRoot = document.getElementById("app__container");
+      if (appRoot && typeof MutationObserver !== "undefined") {
+        const obs = new MutationObserver(() => {
+          if (getDockMode() === "inline") {
+            const host = document.getElementById("gmDockHost");
+            if (host && dock.parentElement !== host) {
+              syncDockPlacement();
+            } else if (!host && parking && dock.parentElement !== parking) {
+              syncDockPlacement();
+            }
+          }
+        });
+        obs.observe(appRoot, { childList: true, subtree: true });
+      }
+
+      window.addEventListener("resize", () => {
+        if (getDockMode() === "floating") {
+          const side = localStorage.getItem(DOCK_SIDE_KEY) === "left" ? "left" : "right";
+          placeFloatingDock(side);
+        }
+      });
+      setInterval(updateContextualState, 600);
 
       // ready indicator
       const readyCheck = setInterval(() => {
         const ok = !!(window.II_DEBUG && window.II_DEBUG.getTracker);
-        dock.style.opacity = ok ? "" : "0.5"; if (ok) clearInterval(readyCheck);
-      }, 300);
+        dock.style.opacity = ok ? "" : "0.5";
+        if (ok) {
+          syncDockPlacement();
+          updateContextualState();
+          clearInterval(readyCheck);
+        }
+      }, 250);
 
     })();
   </script>

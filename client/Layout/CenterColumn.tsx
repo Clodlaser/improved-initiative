@@ -28,6 +28,7 @@ export function CenterColumn(props: {
       {centerColumn === "spelleditor" && <SpellEditor {...spellEditorProps} />}
       {centerColumn === "combat" && (
         <>
+          <div id="gmDockHost" className="gm-dock-host" />
           <InitiativeListHost tracker={props.tracker} />
           <PendingPrompts
             promptsAndIds={prompts}
