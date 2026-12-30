@@ -580,6 +580,7 @@ export class CombatantCommander {
       (this.HasSelected() ? this.SelectedCombatants()[0]?.Name() : undefined);
     const title = actorName ? `Jet de ${actorName}` : undefined;
     sendDiceHudRoll(diceExpression, diceRoll, title);
+    this.tracker.EventLog.LogDiceRoll(diceExpression, diceRoll, actorName);
 
     const allTargets = this.tracker
       .CombatantViewModels()
