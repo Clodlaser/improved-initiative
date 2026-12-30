@@ -5,7 +5,7 @@ import { probablyUniqueString } from "../../common/Toolbox";
 import { SubmitButton } from "../Components/Button";
 import { Dice } from "../Rules/Dice";
 import { RollResult } from "../Rules/RollResult";
-import { PromptProps } from "./PendingPrompts";
+import { PromptAutoDismissContext, PromptProps } from "./PendingPrompts";
 import { StandardPromptLayout } from "./StandardPromptLayout";
 
 interface AssignableTarget {
@@ -68,8 +68,8 @@ export function ShowDiceRollPrompt(
     onSubmit: () => true,
     initialValues: { damage: rollResult.Total },
     autoFocusSelector: ".response",
-    autoDismissMs: assignOptions ? undefined : 10000,
-    autoSubmitOnDismiss: assignOptions ? false : true,
+    autoDismissMs: 10000,
+    autoSubmitOnDismiss: false,
     children: (
       <RollResultPromptBody
         diceExpression={diceExpression}
@@ -89,12 +89,18 @@ function RollResultPromptBody({
   rollResult: RollResult;
   assignOptions?: AssignDamageOptions;
 }) {
-  const { values } = useFormikContext<{ damage: number }>();
+  const { values, submitForm } = useFormikContext<{ damage: number }>();
+  const { setPaused } = React.useContext(PromptAutoDismissContext);
   const [openAssign, setOpenAssign] = React.useState(false);
   const [selectedIds, setSelectedIds] = React.useState<string[]>([]);
   const [adjustMap, setAdjustMap] = React.useState<Record<string, number>>({});
   const targetList = assignOptions?.targets || [];
   const btnRef = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    setPaused(openAssign);
+    return () => setPaused(false);
+  }, [openAssign, setPaused]);
 
   const maxVisible = 8;
   const rowHeight = 52;
@@ -134,6 +140,7 @@ function RollResultPromptBody({
     }
     assignOptions?.applyDamage(selectedIds, amount, adjustMap);
     setOpenAssign(false);
+    submitForm();
   };
 
   const hasAssignTargets = targetList.length > 0;
